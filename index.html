@@ -1,0 +1,123 @@
+<html>
+<head>
+<style>
+table {
+    box-shadow: 10px 10px 5px lightblue;
+}
+td {
+    outline: 1px solid grey;
+    white-space: pre;
+    padding: 0.5rem;
+}
+tr:nth-child(2)  { background-color: #CCFFCC; } td:nth-child(2)  { background-color: #CCFFCC; } 
+tr:nth-child(4)  { background-color: #CCCCFF; } td:nth-child(4)  { background-color: #CCCCFF; } 
+tr:nth-child(6)  { background-color: #FFCCCC; } td:nth-child(6)  { background-color: #FFCCCC; } 
+tr:nth-child(8)  { background-color: #FCFCCF; } td:nth-child(8)  { background-color: #FCFCCF; } 
+tr:nth-child(10) { background-color: #FCCCFF; } td:nth-child(10) { background-color: #FCCCFF; } 
+
+
+/*
+tr:nth-child(2)  td:nth-child(3), tr:nth-child(2)  td:nth-child(5), tr:nth-child(2)  td:nth-child(7), tr:nth-child(2)  td:nth-child(9) { background-color: #CCFFCC; } 
+tr:nth-child(4)  td:nth-child(3), tr:nth-child(4)  td:nth-child(5), tr:nth-child(4)  td:nth-child(7), tr:nth-child(4)  td:nth-child(9) { background-color: #CCCCFF; } 
+tr:nth-child(6)  td:nth-child(3), tr:nth-child(6)  td:nth-child(5), tr:nth-child(6)  td:nth-child(7), tr:nth-child(6)  td:nth-child(9) { background-color: #FFCCCC; } 
+tr:nth-child(8)  td:nth-child(3), tr:nth-child(8)  td:nth-child(5), tr:nth-child(8)  td:nth-child(7), tr:nth-child(8)  td:nth-child(9) { background-color: #FCFCCF; } 
+tr:nth-child(10) td:nth-child(3), tr:nth-child(10) td:nth-child(5), tr:nth-child(10) td:nth-child(7), tr:nth-child(10) td:nth-child(9) { background-color: #FCCCFF; } 
+*/
+
+tr:nth-child(2)  td:nth-child(2),
+tr:nth-child(3)  td:nth-child(3),
+tr:nth-child(4)  td:nth-child(4),
+tr:nth-child(5)  td:nth-child(5),
+tr:nth-child(6)  td:nth-child(6),
+tr:nth-child(7)  td:nth-child(7),
+tr:nth-child(8)  td:nth-child(8),
+tr:nth-child(9)  td:nth-child(9),
+tr:nth-child(10) td:nth-child(10) { outline: 3px solid blue; background-color: #DDDDDD }
+
+.selected {
+    outline: 6px solid blue !important;
+}
+
+#console {
+    font-size: 3rem;
+    font-weight: bold;
+}
+
+</style>
+
+<script>
+state = {
+    row: 1,
+    col: 1
+}
+
+
+function onKeyUp(e){
+    beforeStateChanged()
+    if (e.keyCode == 37) { state.col = state.col - 1 }
+    if (e.keyCode == 38) { state.row = state.row - 1 }
+    if (e.keyCode == 39) { state.col = state.col + 1 }
+    if (e.keyCode == 40) { state.row = state.row + 1 }
+    if (state.col < 1 ) { state.col = 1 } ; if (state.col > 9 ) { state.col = 9 }
+    if (state.row < 1 ) { state.row = 1 } ; if (state.row > 9 ) { state.row = 9 }
+    afterStateChanged()
+}
+function onLoad() {
+    window.onkeyup=onKeyUp
+    afterStateChanged()
+}
+
+function getCurrentCel(){
+    id=""+state.row+state.col
+    result = document.getElementById(id)
+    if (!result) { alert(id) }
+    return result
+}
+
+function beforeStateChanged() {
+    getCurrentCel().classList.remove("selected");
+}
+function afterStateChanged() {
+    getCurrentCel().classList.add("selected");
+    document.getElementById("console").innerHTML = `${state.row} x ${state.col} = ${ state.row * state.col }`
+}
+</script>
+
+</head>
+<body style="font-family:monospace" onLoad="onLoad()">
+<table id="table0">
+<tr id="row0">
+  <td>  </td><td id="01"> 1</td> <td id="02"> 2</td> <td id="03"> 3</td> <td id="04"> 4</td> <td id="05"> 5</td> <td id="06"> 6</td> <td id="07"> 7</td> <td id="08"> 8</td> <td id="09"> 9</td>
+</tr>                                                                                                                                                                                   
+<tr id="row1">                                                                                                                                                                          
+  <td> 1</td><td id="11"> 1</td> <td id="12"> 2</td> <td id="13"> 3</td> <td id="14"> 4</td> <td id="15"> 5</td> <td id="16"> 6</td> <td id="17"> 7</td> <td id="18"> 8</td> <td id="19"> 9</td>
+</tr>                                                                                                                                                                                  
+<tr id="row2">                                                                                                                                                                         
+  <td> 2</td><td id="21"> 2</td> <td id="22"> 4</td> <td id="23"> 6</td> <td id="24"> 8</td> <td id="25">10</td> <td id="26">12</td> <td id="27">14</td> <td id="28">16</td> <td id="29">18</td>
+</tr>                                                                                                                                                                                  
+<tr id="row3">                                                                                                                                                                         
+  <td> 3</td><td id="31"> 3</td> <td id="32"> 6</td> <td id="33"> 9</td> <td id="34">12</td> <td id="35">15</td> <td id="36">18</td> <td id="37">21</td> <td id="38">24</td> <td id="39">27</td>
+</tr>                                                                                                                                                                                  
+<tr id="row4">                                                                                                                                                                         
+  <td> 4</td><td id="41"> 4</td> <td id="42"> 8</td> <td id="43">12</td> <td id="44">16</td> <td id="45">20</td> <td id="46">24</td> <td id="47">28</td> <td id="48">32</td> <td id="49">36</td>
+</tr>                                                                                                                                                                                  
+<tr id="row5">                                                                                                                                                                         
+  <td> 5</td><td id="51"> 5</td> <td id="52">10</td> <td id="53">15</td> <td id="54">20</td> <td id="55">25</td> <td id="56">30</td> <td id="57">35</td> <td id="58">40</td> <td id="59">45</td>
+</tr>                                                                                                                                                                                  
+<tr id="row6">                                                                                                                                                                         
+  <td> 6</td><td id="61"> 6</td> <td id="62">12</td> <td id="63">18</td> <td id="64">24</td> <td id="65">30</td> <td id="66">36</td> <td id="67">42</td> <td id="68">48</td> <td id="69">54</td>
+</tr>                                                                                                                                                                                  
+<tr id="row7">                                                                                                                                                                         
+  <td> 7</td><td id="71"> 7</td> <td id="72">14</td> <td id="73">21</td> <td id="74">28</td> <td id="75">32</td> <td id="76">42</td> <td id="77">49</td> <td id="78">56</td> <td id="79">63</td>
+</tr>                                                                                                                                                                                  
+<tr id="row8">                                                                                                                                                                         
+  <td> 8</td><td id="81"> 8</td> <td id="82">16</td> <td id="83">24</td> <td id="84">32</td> <td id="85">40</td> <td id="86">48</td> <td id="87">56</td> <td id="88">64</td> <td id="89">72</td>
+</tr>                                                                                                                                                                                  
+<tr id="row9">                                                                                                                                                                         
+  <td> 9</td><td id="91"> 9</td> <td id="92">18</td> <td id="93">27</td> <td id="94">36</td> <td id="95">45</td> <td id="96">54</td> <td id="97">63</td> <td id="98">72</td> <td id="99">81</td>
+</tr>
+</table>
+<div id="console">
+</div>
+</body>
+</html>
